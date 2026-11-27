@@ -1,0 +1,33 @@
+{% extends "loans/base.html" %}
+{% block title %}CSV жүктеу · Кітапхана{% endblock %}
+
+{% block content %}
+<h1>Кітапхана деректерін CSV файлынан жүктеу</h1>
+<div class="panel">
+  <p>Файл UTF-8 кодтауында болып, мына бағандарды қамтуы тиіс:
+  <code>book_code, reader_code, genre, status, issued_at, days, fine</code>.</p>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Жүктеу және тазалау</button>
+  </form>
+</div>
+
+{% if report %}
+<div class="panel">
+  <h2>Тазалау есебі</h2>
+  <table class="table">
+    <tbody>
+      <tr><td>Файлдағы барлық жол</td><td>{{ report.total }}</td></tr>
+      <tr><td>Уақыты жарамсыз</td><td>{{ report.invalid_time }}</td></tr>
+      <tr><td>Жанры жарамсыз</td><td>{{ report.invalid_genre }}</td></tr>
+      <tr><td>Статусы жарамсыз</td><td>{{ report.invalid_status }}</td></tr>
+      <tr><td>Сандық мәні жарамсыз</td><td>{{ report.invalid_numbers }}</td></tr>
+      <tr><td>Файл ішіндегі қайталанған жол</td><td>{{ report.duplicates }}</td></tr>
+      <tr><td>Базада бұрыннан бар (already_in_db)</td><td>{{ report.already_in_db }}</td></tr>
+      <tr><td><b>Базаға жаңадан сақталды</b></td><td><b>{{ report.saved }}</b></td></tr>
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

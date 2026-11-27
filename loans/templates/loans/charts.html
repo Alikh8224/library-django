@@ -1,0 +1,28 @@
+{% extends "loans/base.html" %}
+{% load static %}
+{% block title %}Графиктер · Кітапхана{% endblock %}
+
+{% block content %}
+<h1>Matplotlib графиктері</h1>
+
+<!-- 14-лаб Күрделі деңгей: күндер аралығын таңдау -->
+<div class="panel">
+  <b>Кезеңді таңдау (Күрделі деңгей):</b>
+  <a href="{% url 'charts' %}" style="margin-left: 10px;">Барлық уақыт</a> |
+  <a href="?days=7">Соңғы 7 күн</a> |
+  <a href="?days=14">Соңғы 14 күн</a> |
+  <a href="?days=30">Соңғы 30 күн</a>
+  {% if selected_days %}<span class="hint"> (Таңдалды: {{ selected_days }} күн)</span>{% endif %}
+</div>
+
+<section class="grid-2">
+  <div class="panel"><img class="chart" src="{% static charts.by_genre %}?v={{ stamp }}" alt="Жанр бойынша график"></div>
+  <div class="panel"><img class="chart" src="{% static charts.by_status %}?v={{ stamp }}" alt="Статустар үлесі"></div>
+  <div class="panel"><img class="chart" src="{% static charts.per_day %}?v={{ stamp }}" alt="Күн сайынғы берілім"></div>
+  <div class="panel"><img class="chart" src="{% static charts.stacked %}?v={{ stamp }}" alt="Жиынтық график"></div>
+</section>
+
+<section class="panel">
+  <img class="chart" src="{% static charts.top_readers %}?v={{ stamp }}" alt="Белсенді оқырмандар">
+</section>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% if status == 'OVERDUE' %}
+    <span class="badge sev-critical">{{ label }}</span>
+{% elif status == 'ISSUED' %}
+    <span class="badge sev-low">{{ label }}</span>
+{% else %}
+    <span class="badge sev-medium">{{ label }}</span>
+{% endif %}

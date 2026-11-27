@@ -1,0 +1,35 @@
+{% load static %}<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Кітапхана{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'loans/css/style.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'home' %}">Кітапхана Жүйесі</a>
+    <nav>
+      <a href="{% url 'home' %}">Басты бет</a>
+      <a href="{% url 'loan_list' %}">Берілімдер</a>
+      <a href="{% url 'analytics' %}">Талдау</a>
+      <a href="{% url 'charts' %}">Графиктер</a>
+      <a href="{% url 'upload' %}">CSV жүктеу</a>
+      <a href="{% url 'about' %}">Жоба туралы</a>
+      <a href="{% url 'admin:index' %}">Админ</a>
+    </nav>
+  </header>
+  <main class="container">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    Кітапхана · «Python тілінде программалау» оқу жобасы · Орындаған: Құрмаш Алихан АҚЖ-21
+  </footer>
+</body>
+</html>

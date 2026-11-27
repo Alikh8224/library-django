@@ -1,0 +1,86 @@
+{% extends "loans/base.html" %}
+{% block title %}Берілімдер тізімі{% endblock %}
+
+{% block content %}
+<h1>Кітап берілімдері</h1>
+
+<form method="get" class="filters">
+  <label>Статус
+    <select name="status">
+      <option value="">Барлығы</option>
+      {% for value, label in statuses %}
+      <option value="{{ value }}" {% if value == selected.status %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>Жанр
+    <select name="genre">
+      <option value="">Барлығы</option>
+      {% for value, label in genres %}
+      <option value="{{ value }}" {% if value == selected.genre %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>Іздеу (Кітап/Оқырман)
+    <input type="text" name="q" value="{{ selected.q }}" maxlength="50">
+  </label>
+
+  <label>Күні (ЖЖЖЖ-АА-КК)
+    <input type="text" name="date" value="{{ selected.date }}" placeholder="2026-10-04">
+  </label>
+
+  <label>Сұрыптау
+    <select name="ordering">
+      <option value="-issued_at" {% if selected.ordering == "-issued_at" %}selected{% endif %}>Жаңасы бірінші</option>
+      <option value="issued_at" {% if selected.ordering == "issued_at" %}selected{% endif %}>Ескісі бірінші</option>
+      <option value="status" {% if selected.ordering == "status" %}selected{% endif %}>Статус бойынша</option>
+    </select>
+  </label>
+
+  <button type="submit">Сүзу</button>
+  <a href="{% url 'loan_list' %}">Тазалау</a>
+  <a href="{% url 'export_loans' %}{% if querystring %}?{{ querystring }}{% endif %}" style="margin-left: auto; font-weight: bold;">⬇ CSV-ға жүктеу</a>
+</form>
+
+<p class="hint">Табылды: {{ page_obj.paginator.count }}</p>
+
+<table class="table">
+  <thead>
+    <tr><th>Уақыты</th><th>Кітап</th><th>Оқырман</th><th>Жанр</th><th>Айыппұл</th><th>Статус</th><th>Қаралды</th></tr>
+  </thead>
+  <tbody>
+  {% for loan in page_obj %}
+    <tr {% if loan.status == 'OVERDUE' %}class="row-critical"{% endif %}>
+      <td>
+        <a href="{% url 'loan_detail' loan.pk %}">{{ loan.issued_at|date:"d.m.Y H:i:s" }}</a>
+        {% if loan.is_night %}
+          <span class="badge sev-high">🌙 Түнгі</span>
+        {% endif %}
+      </td>
+      <td>{{ loan.book_code }}</td>
+      <td>{{ loan.reader_code }}</td>
+      <td>{{ loan.genre_label }}</td>
+      <td>{{ loan.fine }} тг</td>
+      <td>{% include "loans/_badge.html" with status=loan.status label=loan.status_label %}</td>
+      <td>{% if loan.is_reviewed %}✔{% else %}-{% endif %}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7">Іздеу шарттарына сәйкес жазба табылмады.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+{% if page_obj.has_other_pages %}
+<div class="pager">
+  {% if page_obj.has_previous %}
+    <a href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">‹ Алдыңғы</a>
+  {% endif %}
+  <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+    <a href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Келесі ›</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

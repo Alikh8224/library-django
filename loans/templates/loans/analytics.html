@@ -1,0 +1,52 @@
+{% extends "loans/base.html" %}
+{% block title %}Талдау · Кітапхана{% endblock %}
+
+{% block content %}
+<h1>Pandas талдауы</h1>
+<section class="cards">
+  <div class="card"><span class="card-num">{{ stats.total }}</span><span class="card-label">Барлық берілім</span></div>
+  <div class="card card-danger"><span class="card-num">{{ stats.overdue }}</span><span class="card-label">Кешіккендер</span></div>
+  <div class="card"><span class="card-num">{{ stats.total_fine }} тг</span><span class="card-label">Жалпы айыппұл</span></div>
+  <div class="card"><span class="card-num">{{ stats.unique_readers }}</span><span class="card-label">Бірегей оқырман</span></div>
+</section>
+
+<section class="grid-2">
+  <div class="panel"><h2>Жанр бойынша берілім</h2>{{ genre_table|safe }}</div>
+  <div class="panel"><h2>Статустар үлесі</h2>{{ status_table|safe }}</div>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <h2>Ең белсенді оқырмандар</h2>
+    {{ readers_table|safe }}
+  </div>
+  <div class="panel">
+    <h2>Оқырмандар бойынша кешіктірулер (Базалық деңгей)</h2>
+    {{ reader_overdue_table|safe }}
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <h2>Тәулік сағаты бойынша талдау (Орта деңгей)</h2>
+    <p class="hint">🌙 Түнгі сағаттардағы (22:00 - 06:00) жалпы берілім саны: <b>{{ night_total }}</b></p>
+    {{ hour_table|safe }}
+  </div>
+  <div class="panel">
+    <h2>10 минуттық терезедегі белсенділік (Күрделі деңгей)</h2>
+    <p class="hint">Бір оқырман 10 минут ішінде 2 немесе одан көп жазба жасаған жағдайлар:</p>
+    {{ window_table|safe }}
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Кешіккендер тізімі</h2>
+  <form method="get" class="filters">
+    <label>Ең төменгі айыппұл (тг)
+      <input type="number" name="min_fine" value="{{ min_fine }}" min="0" max="100000">
+    </label>
+    <button type="submit">Қайта есептеу</button>
+  </form>
+  {{ overdue_table|safe }}
+</section>
+{% endblock %}

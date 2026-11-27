@@ -1,0 +1,47 @@
+{% extends "loans/base.html" %}
+{% load static %}
+{% block title %}Басты бет · Кітапхана{% endblock %}
+
+{% block content %}
+<h1>Кітапхана панелі</h1>
+<section class="cards">
+  <div class="card"><span class="card-num">{{ total }}</span><span class="card-label">Барлық жазба</span></div>
+  <div class="card card-danger"><span class="card-num">{{ overdue }}</span><span class="card-label">Кешіккендер</span></div>
+  <div class="card"><span class="card-num">{{ total_fine }} тг</span><span class="card-label">Жалпы айыппұл</span></div>
+  <div class="card"><span class="card-num">{{ unique_readers }}</span><span class="card-label">Бірегей оқырман</span></div>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <h2>Статустар үлесі</h2>
+    <img class="chart" src="{% static charts.by_status %}?v={{ stamp }}" alt="Статустар үлесі">
+  </div>
+  <div class="panel">
+    <h2>Күн сайынғы берілім динамикасы</h2>
+    <img class="chart" src="{% static charts.per_day %}?v={{ stamp }}" alt="Күн сайынғы берілім">
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Кешіккен кітаптар (ТОП-5)</h2>
+  {{ overdue_table|safe }}
+  <p class="hint"><a href="{% url 'analytics' %}">Толық талдауды ашу →</a></p>
+</section>
+
+<section class="panel">
+  <h2>Соңғы берілімдер</h2>
+  <table class="table">
+    <thead><tr><th>Уақыты</th><th>Кітап</th><th>Оқырман</th><th>Статус</th></tr></thead>
+    <tbody>
+    {% for loan in latest %}
+      <tr>
+        <td><a href="{% url 'loan_detail' loan.pk %}">{{ loan.issued_at|date:"d.m.Y" }}</a></td>
+        <td>{{ loan.book_code }}</td>
+        <td>{{ loan.reader_code }}</td>
+        <td>{% include "loans/_badge.html" with status=loan.status label=loan.status_label %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

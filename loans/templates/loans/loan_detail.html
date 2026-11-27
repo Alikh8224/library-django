@@ -1,0 +1,19 @@
+{% extends "loans/base.html" %}
+{% block title %}Жазба №{{ loan.pk }}{% endblock %}
+
+{% block content %}
+<h1>Жазба №{{ loan.pk }}</h1>
+<div class="panel">
+  <dl class="details">
+    <dt>Уақыты</dt><dd>{{ loan.issued_at|date:"d.m.Y" }}</dd>
+    <dt>Кітап коды</dt><dd>{{ loan.book_code }}</dd>
+    <dt>Оқырман</dt><dd>{{ loan.reader_code }}</dd>
+    <dt>Жанр</dt><dd>{{ loan.genre_label }}</dd>
+    <dt>Мерзімі (күн)</dt><dd>{{ loan.days }}</dd>
+    <dt>Айыппұл</dt><dd>{{ loan.fine }} тг</dd>
+    <dt>Статус</dt><dd>{% include "loans/_badge.html" with status=loan.status label=loan.status_label %}</dd>
+  </dl>
+    <dt>Қаралды ма?</dt><dd>{% if loan.is_reviewed %}Иә{% else %}Жоқ{% endif %}</dd>
+  <p><a href="{% url 'loan_list' %}">← Тізімге оралу</a></p>
+</div>
+{% endblock %}
